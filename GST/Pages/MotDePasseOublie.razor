@@ -1,0 +1,60 @@
+﻿@page "/motdepasseoublie"
+@using System.Text.RegularExpressions
+@inject NavigationManager NavigationManager
+
+
+<div style="width:100%; height:100vh" class="display-flex align-items-center justify-content-center">
+    <div class="display-flex display-flex-column align-items-center g-15 border-form" style="width: 50%">
+        <h1>Mot de passe oublié ?</h1>
+
+        <div class="row-p">
+            <label>E-mail</label>
+            <input type="text" @bind="email" placeholder="Entrez votre mail" />
+        </div>
+
+        @if (!string.IsNullOrEmpty(erreur))
+        {
+            <div class="display-flex align-items-start" style="width: 100%">
+                <p class="error">@erreur</p>
+            </div>
+        }
+        
+        <button type="button" class="validate-button" style="width:100%" @onclick="Valider">Valider</button>
+
+    </div>
+</div>
+
+<div class="logo-footer">
+    <img src="img/hcp.png" alt="Alternate Text" />
+</div>
+
+@code {
+    private string email = "";
+
+    private void Valider()
+    {
+        erreur = null;
+
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            erreur = "Veuillez saisir une adresse e-mail.";
+            return;
+        }
+
+        if (!EstEmailValide(email))
+        {
+            erreur = "L'adresse e-mail n'est pas valide.";
+            return;
+        }
+
+        // ✅ Email est valide → redirection
+        NavigationManager.NavigateTo("/changermotdepasse");
+    }
+
+    private bool EstEmailValide(string email)
+    {
+        var regex = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
+        return regex.IsMatch(email);
+    }
+    private string erreur;
+}

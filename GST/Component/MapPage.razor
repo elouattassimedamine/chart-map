@@ -1,0 +1,30 @@
+@page "/map"
+@using MarocMapApp.Services
+@inject IPopulationService PopulationService
+@inject IProvinceService ProvinceService
+@inject IJSRuntime JS
+
+<h3>Population par province</h3>
+
+<div id="map" style="height: 600px; width: 100%;"></div>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("mapInterop.initMap", "map");
+
+            var data = await ProvinceService.GetPopulationByProvinceAsync();
+
+            await JS.InvokeVoidAsync(
+                "mapInterop.loadChoropleth",
+                "data/maroc_provinces.geojson",
+                data,
+                "Population",
+                "hab",
+                "Province"
+            );
+        }
+    }
+}

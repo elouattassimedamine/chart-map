@@ -1,0 +1,117 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\bin\\Debug\\net8.0\\wwwroot\\_framework\\blazor.webassembly.js",
+      "PackagePath": "staticwebassets\\_framework\\blazor.webassembly.js"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\obj\\Debug\\net8.0\\compressed\\slrmv8yrbh.gz",
+      "PackagePath": "staticwebassets\\_framework\\blazor.webassembly.js.gz"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\obj\\Debug\\net8.0\\scopedcss\\bundle\\GST.styles.css",
+      "PackagePath": "staticwebassets\\GST.styles.css"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\assets\\font\\Graphik\\Graphik-Regular.ttf",
+      "PackagePath": "staticwebassets\\assets\\font\\Graphik\\Graphik-Regular.ttf"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\assets\\font\\Graphik\\Web Fonts\\575fc498ad34ad0f411e618dad9ed36a.eot",
+      "PackagePath": "staticwebassets\\assets\\font\\Graphik\\Web Fonts\\575fc498ad34ad0f411e618dad9ed36a.eot"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\assets\\font\\Graphik\\Web Fonts\\575fc498ad34ad0f411e618dad9ed36a.svg",
+      "PackagePath": "staticwebassets\\assets\\font\\Graphik\\Web Fonts\\575fc498ad34ad0f411e618dad9ed36a.svg"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\assets\\font\\Graphik\\Web Fonts\\575fc498ad34ad0f411e618dad9ed36a.ttf",
+      "PackagePath": "staticwebassets\\assets\\font\\Graphik\\Web Fonts\\575fc498ad34ad0f411e618dad9ed36a.ttf"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\assets\\font\\Graphik\\Web Fonts\\575fc498ad34ad0f411e618dad9ed36a.woff",
+      "PackagePath": "staticwebassets\\assets\\font\\Graphik\\Web Fonts\\575fc498ad34ad0f411e618dad9ed36a.woff"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\assets\\font\\Graphik\\Web Fonts\\575fc498ad34ad0f411e618dad9ed36a.woff2",
+      "PackagePath": "staticwebassets\\assets\\font\\Graphik\\Web Fonts\\575fc498ad34ad0f411e618dad9ed36a.woff2"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\assets\\font\\Graphik\\Web Fonts\\Web Fonts Demo.html",
+      "PackagePath": "staticwebassets\\assets\\font\\Graphik\\Web Fonts\\Web Fonts Demo.html"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\assets\\img\\hcp.png",
+      "PackagePath": "staticwebassets\\assets\\img\\hcp.png"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\assets\\img\\images.png",
+      "PackagePath": "staticwebassets\\assets\\img\\images.png"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\assets\\img\\logo.png",
+      "PackagePath": "staticwebassets\\assets\\img\\logo.png"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\css\\app.css",
+      "PackagePath": "staticwebassets\\css\\app.css"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\css\\bootstrap\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\css\\map.css",
+      "PackagePath": "staticwebassets\\css\\map.css"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\data\\maroc_provinces.geojson",
+      "PackagePath": "staticwebassets\\data\\maroc_provinces.geojson"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\data\\maroc_regions.geojson",
+      "PackagePath": "staticwebassets\\data\\maroc_regions.geojson"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\favicon.png",
+      "PackagePath": "staticwebassets\\favicon.png"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\icon-192.png",
+      "PackagePath": "staticwebassets\\icon-192.png"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\js\\map.js",
+      "PackagePath": "staticwebassets\\js\\map.js"
+    },
+    {
+      "Id": "C:\\Users\\amine\\Desktop\\HCP\\CHU\\projet\\GST\\GST\\wwwroot\\sample-data\\weather.json",
+      "PackagePath": "staticwebassets\\sample-data\\weather.json"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.GST.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.GST.props",
+      "PackagePath": "build\\GST.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.GST.props",
+      "PackagePath": "buildMultiTargeting\\GST.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.GST.props",
+      "PackagePath": "buildTransitive\\GST.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

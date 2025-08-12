@@ -1,0 +1,16 @@
+@inject IJSRuntime JS
+
+<div class="card" style="height: calc(100vh - 160px);">
+    <div id="map" style="height:100%;width:100%;border-radius:12px"></div>
+</div>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await JS.InvokeVoidAsync("mapInterop.initMap", "map");
+    }
+
+    public async Task LoadChoroplethAsync(string geoJsonUrl, object values, string? indicator = null, string? unit = null)
+        => await JS.InvokeVoidAsync("mapInterop.loadChoropleth", geoJsonUrl, values, indicator, unit);
+}

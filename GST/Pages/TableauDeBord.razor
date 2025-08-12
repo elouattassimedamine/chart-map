@@ -1,0 +1,136 @@
+﻿@page "/tableaudebord"
+@using GST.Component
+@using MarocMapApp.Services
+@inject IPopulationService PopulationService
+
+<h3>Population du maroc</h3>
+
+<MapView @ref="_mapRef" />
+
+<div class="controls" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+    <button class="play-button" @onclick="TogglePlay">@(_isPlaying ? "Pause" : "Play")</button>
+
+    <input type="range"
+           min="0"
+           max="@Math.Max(0, _dates.Count - 1)"
+           @bind="_dateIndex"
+           @bind:after="OnDateChanged"
+           class="range" />
+
+
+    <span style="font-weight:600">
+        @(_dates.Count > 0 ? _dates[_dateIndex].ToString("yyyy-MM-dd") : "")
+    </span>
+</div>
+
+@code {
+    private MapView? _mapRef;
+    private List<DateOnly> _dates = new();
+    private int _dateIndex = 0;
+
+    private bool _isPlaying = false;
+    private CancellationTokenSource? _cts;
+
+    private string GeoJsonUrl => "data/maroc_regions.geojson";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _dates = await PopulationService.GetAvailableDatesAsync();
+        if (_dates.Count == 0)
+        {
+            // fallback sécurité
+            _dates = new() { DateOnly.FromDateTime(DateTime.Today) };
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await Refresh();
+        }
+    }
+
+    private async Task Refresh()
+    {
+        if (_mapRef is null || _dates.Count == 0) return;
+        var date = _dates[_dateIndex];
+        var rows = await PopulationService.GetPopulationByRegionAsync(date);
+        var values = rows.Select(r => new { geoCode = r.GeoCode, value = r.Value }).ToList();
+
+        await _mapRef.LoadChoroplethAsync(GeoJsonUrl, values, "Population", "hab"); // <-- affichera “Population: 7 600 000 hab”
+        StateHasChanged();
+    }
+
+
+    // IMPORTANT : @bind:after attend un Action (void, sans paramètre)
+    private void OnDateChanged()
+    {
+        // lancer l'async sans bloquer le thread UI
+        _ = InvokeAsync(Refresh);
+    }
+
+
+    private async Task OnDateChanged(ChangeEventArgs _)
+    {
+        await Refresh();
+    }
+
+    private async Task TogglePlay()
+    {
+        if (_isPlaying)
+        {
+            _isPlaying = false;
+            _cts?.Cancel();
+            return;
+        }
+
+        _isPlaying = true;
+        _cts = new CancellationTokenSource();
+        var token = _cts.Token;
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                while (!token.IsCancellationRequested)
+                {
+                    // avance d'une date (boucle)
+                    _dateIndex = (_dateIndex + 1) % _dates.Count;
+
+                    // MAJ UI + carte
+                    await InvokeAsync(Refresh);
+
+                    // vitesse de lecture (ms)
+                    await Task.Delay(1200, token);
+                }
+            }
+            catch (TaskCanceledException) { /* normal */ }
+            finally
+            {
+                await InvokeAsync(() => _isPlaying = false);
+            }
+        });
+    }
+
+    public void Dispose()
+    {
+        _cts?.Cancel();
+        _cts?.Dispose();
+    }
+}
+
+<style>
+    .play-button{
+        background: var(--primary-chart-color);
+        color: #fff;
+        font-family: Graphik;
+        padding: 5px 8px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    .range{
+        width: 250px;
+        color: var(--primary-chart-color);
+    }
+</style>
